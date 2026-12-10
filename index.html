@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0911"><title>NoroHentai | عالم الأنمي</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+<header><div class="container nav">
+<button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+<a class="brand" href="index.html">Noro<span>Hentai</span></a>
+<nav class="links" id="navLinks"><a class="active" href="index.html">الرئيسية</a><a href="#latest">آخر الأنميات</a><a href="#popular">الأكثر مشاهدة</a><a href="#genres">التصنيفات</a></nav>
+<div class="header-actions"><input class="search" id="searchInput" placeholder="ابحث عن أنمي..." aria-label="ابحث عن أنمي"><button class="icon-btn" id="searchBtn">⌕</button></div>
+</div></header>
+<main class="container" id="home">
+<section class="hero"><div class="hero-card"><div class="hero-content">
+<div class="eyebrow">عالمك المفضل يبدأ من هنا</div><h1>اكتشف عالم الأنمي<br>بأسلوب مختلف</h1>
+<p>تابع أحدث الحلقات، اكتشف أعمالاً جديدة، واستمتع بمكتبة أنمي تجمع لك المغامرة والإثارة في مكان واحد.</p>
+<div class="actions"><a class="primary" style="text-decoration:none" href="#latest">▶ تصفح الأنميات</a><a class="secondary" style="text-decoration:none" href="#popular">الأكثر مشاهدة</a></div>
+</div></div></section>
+<section class="section" id="latest"><div class="section-head"><h2>الأنميات</h2><span class="more">تُحمّل البيانات من مجلد Anime</span></div>
+<div class="filters" id="genres"><button class="chip active" data-genre="الكل">الكل</button><button class="chip" data-genre="أكشن">أكشن</button><button class="chip" data-genre="مغامرة">مغامرة</button><button class="chip" data-genre="فانتازيا">فانتازيا</button><button class="chip" data-genre="دراما">دراما</button><button class="chip" data-genre="كوميديا">كوميديا</button></div>
+<div class="grid" id="animeGrid"><p class="card-meta">جارٍ تحميل مكتبة الأنمي...</p></div><div class="empty" id="emptyState">لم يتم العثور على أنميات مطابقة.</div></section>
+<section class="banner"><div><h3>رحلتك القادمة تنتظرك ✦</h3><p>اكتشف أعمالاً جديدة من مكتبة NoroHentai.</p></div><a class="primary" style="text-decoration:none" href="#latest">اكتشف المكتبة</a></section>
+<section class="section" id="popular"><div class="section-head"><h2>الأكثر مشاهدة</h2></div><div class="grid" id="popularGrid"></div></section>
+<section class="section"><div class="section-head"><h2>كل الأنميات</h2></div><div class="grid" id="libraryGrid"></div></section>
+</main>
+<footer><div class="container footer-row"><div><a class="brand" href="index.html">Noro<span>Hentai</span></a><p>وجهتك لاكتشاف ومتابعة عالم الأنمي.</p></div><div>© <span id="year"></span> NoroHentai</div></div></footer>
+<script src="script.js"></script>
+</body></html>
