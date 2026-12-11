@@ -44,3 +44,243 @@ header{background:#0b0812eF;border-bottom-color:#ffffff12;box-shadow:0 8px 30px 
 @media(max-width:650px){.brand{font-size:20px;gap:7px}.brand-mark{width:29px;height:29px}.hero-card{min-height:370px}.hero-content{padding:23px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.poster{border-radius:13px}.favorite-toggle{width:33px;height:33px}.page-hero{grid-template-columns:105px 1fr;gap:13px;padding:13px}.page-cover{border-radius:10px}.detail-actions{gap:7px}.detail-actions .primary,.favorite-detail{padding:9px 11px;font-size:11px}.episode-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.episode-card-info{padding:9px}.episode-card-info strong{font-size:12px}.benefit-grid{grid-template-columns:1fr}.inner-page{padding-top:25px}.support-hero{border-radius:17px}.legal-content{border-radius:15px}.reveal{transition-duration:.35s}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 .age-gate{position:fixed;inset:0;z-index:200;background:#05030beF;display:grid;place-items:center;padding:18px;backdrop-filter:blur(12px)}.age-dialog{width:min(480px,100%);text-align:center;padding:34px 28px;border:1px solid #a66cff55;border-radius:22px;background:linear-gradient(145deg,#21152f,#100c17);box-shadow:0 25px 90px #0009}.age-symbol{width:70px;height:70px;display:grid;place-items:center;margin:0 auto 18px;border-radius:20px;background:#9b5cff22;border:1px solid #bd8aff77;color:#d5baff;font-size:25px;font-weight:900}.age-dialog h2{font-size:24px;margin:8px 0}.age-dialog p{color:#c4b9d0;line-height:2;font-size:13px}.age-actions{display:grid;gap:9px;margin:20px 0 14px}.age-actions button{width:100%}.age-dialog small{color:#91869d;font-size:10px}
+
+/* =========================================================
+   Responsive viewport + popup fix (mobile / tablet / desktop)
+   أضف هذا القسم في نهاية style.css ولا تحذف التنسيقات السابقة.
+   ========================================================= */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+html {
+  min-height: 100%;
+  overflow-x: clip;
+  scroll-padding-top: 88px;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+img, iframe, video {
+  max-width: 100%;
+}
+
+/* نوافذ التفاصيل العامة */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(12px, var(--safe-top)) max(12px, var(--safe-right))
+           max(12px, var(--safe-bottom)) max(12px, var(--safe-left));
+}
+
+.overlay.show {
+  display: flex;
+}
+
+.modal {
+  width: min(760px, 100%);
+  max-width: 100%;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 24px);
+  margin: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+}
+
+.modal-top,
+.episode-list,
+.player {
+  min-width: 0;
+}
+
+.modal-top > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* القائمة الجانبية */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  overflow: hidden;
+  padding: 0;
+  touch-action: pan-y;
+}
+
+.site-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(390px, calc(100vw - 18px));
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  padding: calc(18px + var(--safe-top))
+           calc(18px + var(--safe-right))
+           calc(18px + var(--safe-bottom))
+           calc(18px + var(--safe-left));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* نافذة تأكيد العمر */
+.age-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(14px, var(--safe-top)) max(14px, var(--safe-right))
+           max(14px, var(--safe-bottom)) max(14px, var(--safe-left));
+}
+
+.age-dialog {
+  width: min(480px, 100%);
+  max-width: 100%;
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 28px);
+  margin: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: clamp(18px, 4vw, 34px) clamp(16px, 5vw, 28px);
+}
+
+/* القائمة الصغيرة في رأس الصفحة */
+@media (max-width: 650px) {
+  html { scroll-padding-top: 74px; }
+
+  .container {
+    width: calc(100% - 24px);
+    max-width: 1200px;
+  }
+
+  header {
+    width: 100%;
+    min-height: 64px;
+    height: auto;
+  }
+
+  .nav {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .brand {
+    font-size: clamp(16px, 4.6vw, 20px);
+  }
+
+  .header-actions {
+    min-width: 0;
+    gap: 5px;
+  }
+
+  .search {
+    width: clamp(82px, 27vw, 145px);
+    min-width: 0;
+  }
+
+  .links {
+    top: calc(100% + 5px);
+    max-height: calc(100dvh - 82px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .overlay {
+    align-items: center;
+    padding: 10px;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 560px;
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 20px);
+    border-radius: 15px;
+  }
+
+  .modal-top {
+    grid-template-columns: minmax(88px, 30%) minmax(0, 1fr);
+    gap: 12px;
+    padding: 13px;
+  }
+
+  .modal-top img {
+    width: 100%;
+    height: auto;
+    max-height: 210px;
+    object-fit: cover;
+  }
+
+  .modal h2 {
+    font-size: clamp(16px, 4.5vw, 19px);
+    overflow-wrap: anywhere;
+  }
+
+  .modal p {
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .episode-list {
+    padding: 0 13px 15px;
+  }
+
+  .episodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .age-dialog {
+    border-radius: 17px;
+  }
+
+  .age-dialog h2 {
+    font-size: clamp(19px, 5vw, 24px);
+  }
+
+  .age-dialog p {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+}
+
+@media (max-width: 360px) {
+  .container { width: calc(100% - 18px); }
+  .nav { gap: 5px; }
+  .brand { font-size: 15px; }
+  .search { width: 76px; padding-inline: 7px; }
+  .icon-btn, .menu-btn { padding: 8px; }
+  .modal-top { grid-template-columns: 78px minmax(0, 1fr); gap: 9px; }
+  .episodes { grid-template-columns: 1fr 1fr; gap: 6px; }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .age-gate { place-items: start center; }
+  .age-dialog { margin: auto; }
+  .modal { max-height: calc(100dvh - 16px); }
+  .site-drawer { padding-top: calc(10px + var(--safe-top)); }
+}
