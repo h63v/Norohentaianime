@@ -6,7 +6,7 @@ const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const currentEpisode = Math.max(1, Number.parseInt(params.get('ep') || '1', 10) || 1);
 const FAVORITES_KEY = 'noro_favorites_v2';
-const DISCORD_INVITE = 'https://discord.gg/PUT-YOUR-INVITE'; // استبدله برابط سيرفرك الحقيقي
+const DISCORD_INVITE = 'https://discord.gg/ppe'; // استبدله برابط سيرفرك الحقيقي
 const SUPPORT_URL = new URL('support.html', SITE_ROOT).href;
 let animeCache = null;
 
